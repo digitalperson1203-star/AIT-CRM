@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: ait-sales-crm
+    runtime: docker
+    plan: standard
+    region: singapore
+    numInstances: 1
+    autoDeployTrigger: off
+    healthCheckPath: /ready
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: SERVER_PORT
+        value: "10000"
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: framework
+      - key: AIT_ADMIN_PASSWORD
+        sync: false
+      - key: SERVICE_URL
+        value: https://ait-service-portal-njz9.onrender.com
+      - key: AIT_SEND_ENABLED
+        value: "false"
+      - key: AWS_REGION
+        value: ap-south-1
+      - key: DB_URL
+        value: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require"
+      - key: DB_HOST
+        fromDatabase:
+          name: ait-sales-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ait-sales-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ait-sales-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: ait-sales-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ait-sales-db
+          property: password
+databases:
+  - name: ait-sales-db
+    region: singapore
+    databaseName: sales
+    user: ait_sales
+    plan: basic-1gb
+    postgresMajorVersion: "17"
+    ipAllowList: []

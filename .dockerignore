@@ -1,0 +1,9 @@
+*
+!backend/
+backend/*
+!backend/src/
+!backend/pom.xml
+!frontend/
+frontend/node_modules/
+frontend/dist/
+**/.env*

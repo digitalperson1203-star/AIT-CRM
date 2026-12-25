@@ -1,0 +1,21 @@
+frontend/node_modules/
+backend/deals.json
+backend/deals.tmp
+
+.tools/
+data/
+backend/target/
+*.log
+.env
+*.pid
+
+
+frontend/dist/
+.vercel/
+.env.*
+*.zip
+*.mv.db
+*.trace.db
+legacy/
+/*.png
+/AIT Offline.html

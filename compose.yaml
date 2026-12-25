@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Provide DB_PASSWORD}
+      POSTGRES_USER: ait
+      POSTGRES_DB: sales
+    volumes:
+      - sales-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U ait -d sales"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+  sales:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8767:8766"
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://postgres:5432/sales
+      DB_USER: ait
+      DB_PASSWORD: ${DB_PASSWORD:?Provide DB_PASSWORD}
+      AIT_ADMIN_PASSWORD: ${AIT_ADMIN_PASSWORD:-}
+      SERVICE_PASSWORD: ${SERVICE_PASSWORD:-}
+      WA_PHONE_ID: ${WA_PHONE_ID:-}
+      WA_LANGUAGE: ${WA_LANGUAGE:-}
+      WA_TEMPLATE: ${WA_TEMPLATE:-}
+      WA_TOKEN: ${WA_TOKEN:-}
+      WA_VERSION: ${WA_VERSION:-}
+      AIT_MAIL_FROM: ${AIT_MAIL_FROM:-}
+      AIT_SEND_ENABLED: ${AIT_SEND_ENABLED:-false}
+      CRM_PUBLIC_ORIGIN: ${CRM_PUBLIC_ORIGIN:-}
+      CLAMD_HOST: ${CLAMD_HOST:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      SERVICE_URL: ${SERVICE_URL:-}
+      AIT_BUCKET: ${AIT_BUCKET:-}
+      AIT_S3_ENDPOINT: ${AIT_S3_ENDPOINT:-}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  sales-data:
+
